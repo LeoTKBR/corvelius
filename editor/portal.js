@@ -1,0 +1,1 @@
+'use strict';(()=>{try{const url=new URL(window.CORVELIUS_EDITOR_ORIGIN);if(url.protocol!=='https:'||url.username||url.password||url.pathname!=='/'||url.search||url.hash)return;const a=document.getElementById('editorLink');a.href=url.origin+'/editor/';a.hidden=false;document.getElementById('editorStatus').textContent='A autorização será verificada pelo Corvelius.';}catch{}})();
