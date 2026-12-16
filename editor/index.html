@@ -1,5 +1,143 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="Editor gratuito de mensagens Discord: crie embeds e Components V2 e exporte JSON para o Corvelius."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: http:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Corvelius · Estúdio de mensagens</title><link rel="stylesheet" href="./editor.css"><script src="./editor.js" defer></script></head>
-<body><header class="top"><div class="brand"><a href="../" class="sigil" aria-label="Voltar ao site">✦</a><div><strong>Corvelius</strong><small>ESTÚDIO DE MENSAGENS</small></div></div><div class="account"><span class="public-label">Editor público · sem login</span><a class="back" href="../">Voltar ao site</a></div></header>
-<main id="app"><section class="workspace"><div class="heading editorhead"><div><p class="eyebrow">COMPOSIÇÃO</p><h1>Crie sua mensagem</h1></div><span id="dirty" class="muted"></span></div><p class="muted intro">Monte sua mensagem visualmente ou edite o JSON ao lado. Tudo funciona no navegador, sem conexão com o bot.</p><div class="toolbar"><button id="new">＋ Nova mensagem</button><button id="import">Importar JSON</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><div id="visualControls" class="formbox"><h2>Configuração do template</h2><label>Nome do arquivo<input id="key" maxlength="45" placeholder="novo-anuncio"></label><label>ID do canal automático (opcional)<input id="channel" inputmode="numeric" maxlength="20" placeholder="Vazio = publicação manual"></label><label class="check"><input id="caps" type="checkbox"> Converter para letras pequenas (estilo Travessa)</label><label>Formato<select id="format"><option value="classic">Embed clássico</option><option value="v2">Components V2</option></select></label></div><div id="fields"></div></section>
-<aside class="preview"><div class="heading"><span class="eyebrow">PRÉVIA AO VIVO</span><span class="muted">Discord</span></div><div class="discord"><div class="bothead"><span class="avatar">✦</span><strong>Corvelius</strong><span class="appbadge">APP</span><small>Agora</small></div><div id="preview"></div></div><p class="muted previewhint">Prévia aproximada. O Discord valida os limites e a aparência final.</p><section class="json-card"><div class="heading"><div><span class="eyebrow">JSON DA MENSAGEM</span><h2>Pronto para exportar</h2></div><button id="formatJson">Formatar</button></div><div class="export-actions"><button id="copy">Copiar JSON</button><button id="export" class="primary">↓ Baixar .json</button></div><label for="raw">Código editável · alterações válidas atualizam a prévia</label><textarea id="raw" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14"></textarea><p id="jsonStatus" role="status" class="json-status"></p><p class="muted">Salve o arquivo em <code>modulos/messages/templates/</code> ou importe com <code>/mensagens-importar</code>. O site não publica mensagens. Imagens externas são carregadas pelo navegador na prévia.</p></section></aside></main><div id="notice" role="status" aria-live="polite"></div></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Editor gratuito de mensagens Discord do Corvelius: crie embeds e Components V2, visualize o JSON e exporte tudo com facilidade.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: http: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Corvelius · Estúdio de mensagens</title>
+  <link rel="stylesheet" href="./editor.css">
+  <script src="./editor.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <a href="../" class="sigil" aria-label="Voltar ao site">✦</a>
+        <div class="brand-copy">
+          <strong>Corvelius</strong>
+          <small data-i18n="brandSubtitle">ESTÚDIO DE MENSAGENS</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="public-badge" data-i18n="publicEditor">Editor público · sem login</span>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a class="back-link" href="../" data-i18n="backToSite">Voltar ao site</a>
+      </div>
+    </header>
+
+    <main class="editor-page">
+      <section class="hero-card ornate-card">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">HOGWARTS LEGACY · FERRAMENTA MÁGICA</p>
+          <h1 data-i18n="heroTitle">Crie mensagens elegantes para o Discord</h1>
+          <p class="hero-text" data-i18n="heroText">Monte embeds e Components V2 com uma interface mais refinada, veja a prévia ao vivo e exporte o JSON pronto para usar no Corvelius.</p>
+          <div class="hero-actions">
+            <button id="new" class="primary">＋ Nova mensagem</button>
+            <button id="import">Importar JSON</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="hero-orb">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="hero-stats">
+            <article>
+              <strong>Embeds</strong>
+              <span id="statEmbeds">0</span>
+            </article>
+            <article>
+              <strong>Components</strong>
+              <span id="statComponents">0</span>
+            </article>
+            <article>
+              <strong data-i18n="statFormat">Formato</strong>
+              <span id="statFormat">Classic</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel-column">
+          <article class="ornate-card panel-card sticky-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" data-i18n="composeEyebrow">COMPOSIÇÃO</p>
+                <h2 data-i18n="composeTitle">Detalhes do template</h2>
+              </div>
+              <span id="dirty" class="status-pill muted"></span>
+            </div>
+            <p class="muted intro-text" data-i18n="composeIntro">Configure o template, escolha o formato e então personalize os blocos logo abaixo.</p>
+            <div id="visualControls" class="config-grid"></div>
+          </article>
+
+          <article class="ornate-card panel-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" data-i18n="builderEyebrow">EDITOR VISUAL</p>
+                <h2 data-i18n="builderTitle">Conteúdo da mensagem</h2>
+              </div>
+            </div>
+            <div id="fields"></div>
+          </article>
+        </section>
+
+        <aside class="preview-column">
+          <article class="ornate-card panel-card preview-card sticky-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" data-i18n="previewEyebrow">PRÉVIA AO VIVO</p>
+                <h2 data-i18n="previewTitle">Visual do Discord</h2>
+              </div>
+              <span class="preview-tag" data-i18n="previewTag">Resultado aproximado</span>
+            </div>
+            <div class="discord-shell">
+              <div class="discord-head">
+                <span class="discord-avatar">✦</span>
+                <strong>Corvelius</strong>
+                <span class="appbadge">APP</span>
+                <small data-i18n="now">Agora</small>
+              </div>
+              <div id="preview"></div>
+            </div>
+            <p class="muted preview-note" data-i18n="previewNote">A aparência final pode variar levemente no Discord real.</p>
+          </article>
+
+          <article class="ornate-card panel-card json-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" data-i18n="jsonEyebrow">JSON DA MENSAGEM</p>
+                <h2 data-i18n="jsonTitle">Copiar, revisar e exportar</h2>
+              </div>
+              <button id="formatJson" data-i18n="formatJson">Formatar</button>
+            </div>
+            <div class="json-actions">
+              <button id="copy" data-i18n="copyJson">Copiar JSON</button>
+              <button id="export" class="primary" data-i18n="downloadJson">↓ Baixar .json</button>
+            </div>
+            <label for="raw" class="json-label" data-i18n="editableCode">Código editável · alterações válidas atualizam a prévia</label>
+            <textarea id="raw" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18"></textarea>
+            <p id="jsonStatus" role="status" class="json-status"></p>
+            <div class="tips-box">
+              <h3 data-i18n="tipsTitle">Como usar este JSON</h3>
+              <ul>
+                <li data-i18n="tip1">Salve o arquivo em <code>modulos/messages/templates/</code>.</li>
+                <li data-i18n="tip2">Ou importe depois pelo comando <code>/mensagens-importar</code>.</li>
+                <li data-i18n="tip3">O site não publica mensagens automaticamente; ele apenas gera o JSON.</li>
+              </ul>
+            </div>
+          </article>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
