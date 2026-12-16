@@ -1,0 +1,13 @@
+{
+  "channelId": "",
+  "smallCaps": false,
+  "content": "",
+  "embeds": [
+    {
+      "title": "⚠ Manutenção programada",
+      "description": "O serviço ficará temporariamente indisponível.\n\n**Previsão:** a definir.\nAgradecemos a compreensão.",
+      "color": 14721102
+    }
+  ],
+  "components": []
+}

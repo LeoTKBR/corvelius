@@ -1,0 +1,30 @@
+{
+  "channelId": "",
+  "smallCaps": false,
+  "content": "",
+  "embeds": [
+    {
+      "title": "✦ Magical event",
+      "description": "Prepare for a new adventure!",
+      "color": 8546233,
+      "fields": [
+        {
+          "name": "Date",
+          "value": "To be announced",
+          "inline": true
+        },
+        {
+          "name": "Location",
+          "value": "Event channel",
+          "inline": true
+        },
+        {
+          "name": "Participation",
+          "value": "Check the details with staff.",
+          "inline": false
+        }
+      ]
+    }
+  ],
+  "components": []
+}

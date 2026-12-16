@@ -1,0 +1,13 @@
+{
+  "channelId": "",
+  "smallCaps": false,
+  "content": "",
+  "embeds": [
+    {
+      "title": "⚠ Scheduled maintenance",
+      "description": "The service will be temporarily unavailable.\n\n**Estimated time:** to be announced.\nThank you for your patience.",
+      "color": 14721102
+    }
+  ],
+  "components": []
+}

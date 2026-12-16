@@ -1,0 +1,23 @@
+{
+  "channelId": "",
+  "smallCaps": false,
+  "content": "",
+  "embeds": [
+    {
+      "title": "✦ Bem-vindo(a)!",
+      "description": "Sua jornada começa aqui.\n\nLeia as regras, conheça a comunidade e escolha seus canais favoritos. A equipe está à disposição para ajudar.",
+      "color": 13216360,
+      "fields": [
+        {
+          "name": "Primeiros passos",
+          "value": "Leia as regras e apresente-se.",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "Travessa do Tranco"
+      }
+    }
+  ],
+  "components": []
+}

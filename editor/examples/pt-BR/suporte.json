@@ -1,0 +1,37 @@
+{
+  "channelId": "",
+  "smallCaps": false,
+  "flags": 32768,
+  "content": "",
+  "embeds": [],
+  "components": [
+    {
+      "type": 17,
+      "accent_color": 13216360,
+      "components": [
+        {
+          "type": 10,
+          "content": "## ✦ Central de atendimento"
+        },
+        {
+          "type": 14,
+          "divider": true,
+          "spacing": 1
+        },
+        {
+          "type": 10,
+          "content": "**Como receber ajuda**\nDescreva sua dúvida ou problema no canal de suporte. Nunca compartilhe senhas ou credenciais."
+        },
+        {
+          "type": 14,
+          "divider": true,
+          "spacing": 1
+        },
+        {
+          "type": 10,
+          "content": "-# Equipe de atendimento"
+        }
+      ]
+    }
+  ]
+}

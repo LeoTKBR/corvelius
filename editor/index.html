@@ -6,17 +6,18 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Editor gratuito de mensagens Discord do Corvelius: crie embeds e Components V2, visualize o JSON e exporte tudo com facilidade.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: http: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="./media/avatar.webp" type="image/webp">
   <title>Corvelius · Estúdio de mensagens</title>
-  <link rel="stylesheet" href="./editor.css">
-  <script src="./editor.js" defer></script>
+  <link rel="stylesheet" href="./editor.css?v=39">
+  <script src="./editor.js?v=39" defer></script>
 </head>
 <body>
   <div class="page-shell">
     <header class="topbar">
       <div class="brand-wrap">
-        <a href="../" class="sigil" aria-label="Voltar ao site">✦</a>
+        <a href="../" class="sigil" aria-label="Voltar ao site"><img src="./media/avatar.webp" alt="Corvelius"></a>
         <div class="brand-copy">
-          <strong>Corvelius</strong>
+          <strong>Corvelius <span class="version">V39</span></strong>
           <small data-i18n="brandSubtitle">ESTÚDIO DE MENSAGENS</small>
         </div>
       </div>
@@ -26,6 +27,7 @@
           <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">☀ Tema claro</button>
         <a class="back-link" href="../" data-i18n="backToSite">Voltar ao site</a>
       </div>
     </header>
@@ -34,17 +36,18 @@
       <section class="hero-card ornate-card">
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="heroEyebrow">HOGWARTS LEGACY · FERRAMENTA MÁGICA</p>
-          <h1 data-i18n="heroTitle">Crie mensagens elegantes para o Discord</h1>
-          <p class="hero-text" data-i18n="heroText">Monte embeds e Components V2 com uma interface mais refinada, veja a prévia ao vivo e exporte o JSON pronto para usar no Corvelius.</p>
+          <h1 data-i18n="studioTitle">Estúdio de mensagens</h1>
+          <p class="hero-text" data-i18n="studioIntro">Crie, personalize e exporte mensagens para o Discord.</p>
           <div class="hero-actions">
             <button id="new" class="primary">＋ Nova mensagem</button>
             <button id="import">Importar JSON</button>
+            <button id="openPresets" data-i18n="openPresets">✦ Modelos prontos</button>
             <input type="file" id="importFile" accept=".json,application/json" hidden>
           </div>
         </div>
         <div class="hero-side">
           <div class="hero-orb">
-            <span></span><span></span><span></span>
+            <img src="./media/corvelius.webp" alt="Corvelius"><span></span><span></span><span></span>
           </div>
           <div class="hero-stats">
             <article>
@@ -52,7 +55,7 @@
               <span id="statEmbeds">0</span>
             </article>
             <article>
-              <strong>Components</strong>
+              <strong data-i18n="tabComponents">Componentes</strong>
               <span id="statComponents">0</span>
             </article>
             <article>
@@ -65,31 +68,17 @@
 
       <section class="workspace-grid">
         <section class="panel-column">
-          <article class="ornate-card panel-card sticky-card">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow" data-i18n="composeEyebrow">COMPOSIÇÃO</p>
-                <h2 data-i18n="composeTitle">Detalhes do template</h2>
-              </div>
-              <span id="dirty" class="status-pill muted"></span>
-            </div>
-            <p class="muted intro-text" data-i18n="composeIntro">Configure o template, escolha o formato e então personalize os blocos logo abaixo.</p>
-            <div id="visualControls" class="config-grid"></div>
-          </article>
-
-          <article class="ornate-card panel-card">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow" data-i18n="builderEyebrow">EDITOR VISUAL</p>
-                <h2 data-i18n="builderTitle">Conteúdo da mensagem</h2>
-              </div>
-            </div>
-            <div id="fields"></div>
+          <article class="ornate-card panel-card builder-card">
+            <div class="section-head"><div><p class="eyebrow" data-i18n="builderEyebrow">EDITOR VISUAL</p><h2 id="tabTitle">Composição</h2></div><span id="dirty" class="status-pill muted"></span></div>
+            <nav id="editorTabs" class="editor-tabs" role="tablist" aria-label="Editor"></nav>
+            <div id="visualControls" class="config-grid" role="tabpanel"></div>
+            <div id="sectionTools" class="section-tools" hidden><button id="expandAll" data-i18n="expandAll">Expandir tudo</button><button id="collapseAll" data-i18n="collapseAll">Recolher tudo</button></div>
+            <div id="fields" role="tabpanel"></div>
           </article>
         </section>
 
         <aside class="preview-column">
-          <article class="ornate-card panel-card preview-card sticky-card">
+          <article class="ornate-card panel-card preview-card">
             <div class="section-head">
               <div>
                 <p class="eyebrow" data-i18n="previewEyebrow">PRÉVIA AO VIVO</p>
@@ -99,7 +88,7 @@
             </div>
             <div class="discord-shell">
               <div class="discord-head">
-                <span class="discord-avatar">✦</span>
+                <span class="discord-avatar"><img src="./media/avatar.webp" alt="Corvelius"></span>
                 <strong>Corvelius</strong>
                 <span class="appbadge">APP</span>
                 <small data-i18n="now">Agora</small>

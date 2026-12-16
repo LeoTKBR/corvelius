@@ -1,0 +1,31 @@
+{
+  "channelId": "",
+  "smallCaps": false,
+  "content": "",
+  "embeds": [
+    {
+      "title": "《 COMMUNITY RULES 》",
+      "description": "**1. Respect all members.** No harassment or discrimination.\n**2. Avoid spam and unauthorized advertising.**\n**3. Use the appropriate channels.**\n**4. Protect your personal information.**\n\nFollow staff instructions while using the server.",
+      "color": 1882367,
+      "footer": {
+        "text": "Community team"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 3,
+          "label": "Accept",
+          "emoji": {
+            "name": "✅"
+          },
+          "custom_id": "tdt:rules:accept:v1"
+        }
+      ]
+    }
+  ]
+}

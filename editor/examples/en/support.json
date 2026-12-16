@@ -1,0 +1,37 @@
+{
+  "channelId": "",
+  "smallCaps": false,
+  "flags": 32768,
+  "content": "",
+  "embeds": [],
+  "components": [
+    {
+      "type": 17,
+      "accent_color": 13216360,
+      "components": [
+        {
+          "type": 10,
+          "content": "## ✦ Support center"
+        },
+        {
+          "type": 14,
+          "divider": true,
+          "spacing": 1
+        },
+        {
+          "type": 10,
+          "content": "**How to get help**\nDescribe your question or problem in the support channel. Never share passwords or credentials."
+        },
+        {
+          "type": 14,
+          "divider": true,
+          "spacing": 1
+        },
+        {
+          "type": 10,
+          "content": "-# Support team"
+        }
+      ]
+    }
+  ]
+}

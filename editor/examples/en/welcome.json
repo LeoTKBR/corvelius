@@ -1,0 +1,23 @@
+{
+  "channelId": "",
+  "smallCaps": false,
+  "content": "",
+  "embeds": [
+    {
+      "title": "✦ Welcome!",
+      "description": "Your journey begins here.\n\nRead the rules, meet the community and explore your favorite channels. The team is here to help.",
+      "color": 13216360,
+      "fields": [
+        {
+          "name": "First steps",
+          "value": "Read the rules and introduce yourself.",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "Travessa do Tranco"
+      }
+    }
+  ],
+  "components": []
+}

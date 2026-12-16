@@ -1,0 +1,30 @@
+{
+  "channelId": "",
+  "smallCaps": false,
+  "content": "",
+  "embeds": [
+    {
+      "title": "✦ Evento mágico",
+      "description": "Prepare-se para uma nova aventura!",
+      "color": 8546233,
+      "fields": [
+        {
+          "name": "Data",
+          "value": "A definir",
+          "inline": true
+        },
+        {
+          "name": "Local",
+          "value": "Canal do evento",
+          "inline": true
+        },
+        {
+          "name": "Participação",
+          "value": "Confira os detalhes com a equipe.",
+          "inline": false
+        }
+      ]
+    }
+  ],
+  "components": []
+}

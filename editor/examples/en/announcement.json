@@ -1,0 +1,16 @@
+{
+  "channelId": "",
+  "smallCaps": false,
+  "content": "",
+  "embeds": [
+    {
+      "title": "✦ Community news",
+      "description": "A new update has arrived!\n\n**What changed**\n• New features\n• Quality improvements\n• General fixes\n\nCheck the official channels for more information.",
+      "color": 13216360,
+      "footer": {
+        "text": "Corvelius"
+      }
+    }
+  ],
+  "components": []
+}
